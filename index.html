@@ -79,6 +79,15 @@ nav ul a:hover{color:var(--ink)}
 .ways a.sign{background:var(--sun);color:var(--bg)}
 .ways a.sign small{color:#4a4520}
 .contact .hint{font-size:14px;color:#dfe4ff;margin-top:10px}
+#formations{background:var(--bg)}
+.courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:28px}
+.course{background:var(--card);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px;border-top:6px solid var(--teal)}
+.course.soon{border-top-color:var(--sun)}
+.course h3{font-size:22px;margin:0}
+.course .meta{font-size:13px;color:var(--teal);font-weight:600}
+.course.soon .meta{color:var(--sun)}
+.course p{margin:0;color:var(--muted);font-size:15px}
+.course .btn{align-self:flex-start;margin-top:auto}
 @media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr)}}
 footer{border-top:1px solid #1e2c66;padding:24px max(5vw,16px);color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -95,6 +104,7 @@ footer a{color:var(--muted)}
       <li><a href="#apropos">À propos</a></li>
       <li><a href="#competences">Compétences</a></li>
       <li><a href="#projets">Projets</a></li>
+      <li><a href="#formations">Formations</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -139,6 +149,27 @@ footer a{color:var(--muted)}
     <h2>Mes projets</h2>
     <p class="lead">Des reproductions 3D de grandes œuvres d'architecture, et ma propre conception d'un immeuble à Kinshasa.</p>
     <div class="projects" id="projects"></div>
+  </div>
+</section>
+<section class="band" id="formations">
+  <div class="wrap">
+    <h2>Formations</h2>
+    <p class="lead">Les cours que je recommande, puis bientôt mes propres leçons sur ArchiCAD, Revit et SketchUp avec l'intelligence artificielle.</p>
+    <div class="courses">
+      <article class="course">
+        <span class="meta">Cours recommandé · Anthropic Academy · gratuit · en anglais</span>
+        <h3>Claude 101</h3>
+        <p>En architecture, on perd beaucoup de temps sur des tâches à côté du dessin : chercher des références, rédiger une note de présentation, organiser ses idées avant un jury. Ce cours apprend à bien parler à l'IA et à l'utiliser au quotidien.</p>
+        <p>Pour moi, c'est la base à connaître avant d'utiliser l'IA avec nos logiciels d'architecture. Je conseille à chaque étudiant de commencer par là.</p>
+        <a class="btn main" href="https://anthropic.skilljar.com/claude-101" target="_blank" rel="noopener">Suivre le cours</a>
+      </article>
+      <article class="course soon">
+        <span class="meta">Bientôt · Socrate Prime</span>
+        <h3>Ma leçon n° 1</h3>
+        <p>Ma première leçon pour les étudiants en architecture arrive bientôt. Laissez votre nom avec votre e-mail ou votre WhatsApp pour la recevoir dès sa sortie.</p>
+        <a class="btn alt" href="https://airtable.com/appSxyDJUih7Ziuj3/pagSFaMJFRwi5vxZj/form">Laisser mon nom</a>
+      </article>
+    </div>
   </div>
 </section>
 <section class="band" id="contact">
