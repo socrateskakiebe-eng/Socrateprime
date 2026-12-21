@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Socrate Prime</title>
-<meta name="claude:search" content="Portfolio personnel d'un étudiant en architecture : accueil avec sa photo de travail, présentation, compétences, projets de reproductions 3D avec rendus et plans, et contact. Fond bleu nuit, accents jaune et turquoise. Un CV en ligne d'une seule page.">
+<meta name="claude:search" content="Portfolio personnel d'un étudiant en architecture : accueil avec son logo, présentation, compétences, projets de reproductions 3D avec rendus et plans, et contact. Fond bleu nuit, accents jaune et turquoise. Un CV en ligne d'une seule page.">
 <meta name="description" content="Socrate Kakiebe, étudiant en architecture : architecture tropicale, conception bioclimatique, modélisation 3D et logiciels d'architecture avec l'intelligence artificielle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +26,7 @@ img,svg{max-width:100%}
 header{position:sticky;top:0;z-index:5;background:rgba(11,20,51,.92);backdrop-filter:blur(8px);border-bottom:1px solid #1e2c66}
 nav{max-width:1240px;margin:0 auto;padding:12px max(5vw,16px);display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .logo{font:800 20px "Red Hat Display",sans-serif;color:var(--ink);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
-.logo b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--sun);color:var(--bg)}
+.logo img{height:34px;width:auto;border-radius:6px}
 nav ul{display:flex;gap:4px 18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
 nav ul a{color:var(--muted);text-decoration:none;padding:10px 0;display:inline-block}
 nav ul a:hover{color:var(--ink)}
@@ -90,7 +90,7 @@ footer a{color:var(--muted)}
 <body>
 <header>
   <nav aria-label="Navigation principale">
-    <a class="logo" href="#accueil"><b>SP</b>Socrate Prime</a>
+    <a class="logo" href="#accueil"><img src="img/logo.jpg" alt="" width="45" height="34">Socrate Prime</a>
     <ul>
       <li><a href="#apropos">À propos</a></li>
       <li><a href="#competences">Compétences</a></li>
@@ -165,19 +165,19 @@ footer a{color:var(--muted)}
 <script>
 {
   const skills = [
-    { name: "SketchUp, ArchiCAD et Revit", text: "En apprentissage, sur base de l'intelligence artificielle" },
-    { name: "Architecture tropicale", text: "" },
+    { name: "ArchiCAD, Revit et SketchUp", text: "En apprentissage, avec l'aide de l'intelligence artificielle" },
+    { name: "Architecture tropicale", text: "Des bâtiments adaptés au climat chaud et humide de la RDC" },
     { name: "Conception bioclimatique", text: "Climat, confort thermique, ventilation naturelle" },
-    { name: "Modélisation 3D", text: "" },
-    { name: "Création de contenus architecturaux avec l'intelligence artificielle", text: "" }
+    { name: "Modélisation 3D", text: "Reproductions de grandes œuvres et conception personnelle" },
+    { name: "Création de contenus architecturaux", text: "Des contenus pour mieux utiliser les logiciels d'architecture avec l'IA" }
   ];
   const projects = [
-    { title: "Maison sur la Cascade", text: "Reproduction de la maison de Frank Lloyd Wright", own: false, color: "#4fc1c6" },
+    { title: "Maison sur la Cascade", text: "Reproduction 3D de l'œuvre de Frank Lloyd Wright", own: false, color: "#4fc1c6" },
     { title: "Maison Blanche", text: "Reproduction 3D", own: false, color: "#eef1ff" },
-    { title: "Villa Savoye", text: "Reproduction de l'œuvre de Le Corbusier, modélisée en 3D avec ses plans : façade et coupes à l'échelle 1:100.", own: false, color: "#3b4fd8", img: "img/rendu.jpg", alt: "Rendu 3D de la Villa Savoye sur une parcelle de gazon, avec deux arbres", plans: [["img/facade.png","Façade E-01"],["img/coupe1.png","Coupe C-01"],["img/coupe2.png","Coupe C-02"]] },
-    { title: "La Cité Radieuse", text: "Reproduction de l'œuvre de Le Corbusier", own: false, color: "#c8743a", img: "img/cite.jpg", alt: "Rendu 3D de la Cité Radieuse sur pilotis, façade aux loggias colorées" },
+    { title: "Villa Savoye", text: "Reproduction 3D de l'œuvre de Le Corbusier, avec ses plans : façade et coupes à l'échelle 1:100.", own: false, color: "#3b4fd8", img: "img/rendu.jpg", alt: "Rendu 3D de la Villa Savoye sur une parcelle de gazon, avec deux arbres", plans: [["img/facade.png","Façade E-01"],["img/coupe1.png","Coupe C-01"],["img/coupe2.png","Coupe C-02"]] },
+    { title: "La Cité Radieuse", text: "Reproduction 3D de l'œuvre de Le Corbusier", own: false, color: "#c8743a", img: "img/cite.jpg", alt: "Rendu 3D de la Cité Radieuse sur pilotis, façade aux loggias colorées" },
     { title: "Tour Eiffel", text: "Reproduction 3D", own: false, color: "#aab3d9" },
-    { title: "Immeuble ABC à Kinshasa", text: "Conception personnelle d'un immeuble", own: true, color: "#f7e463" }
+    { title: "Immeuble ABC à Kinshasa", text: "Ma propre conception d'un immeuble à Kinshasa", own: true, color: "#f7e463" }
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const cube = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 L90 30 L90 72 L50 94 L10 72 L10 30 Z" fill="#0b1433" opacity=".25"/><path d="M50 8 L90 30 L50 52 L10 30 Z" fill="#fff" opacity=".35"/><path d="M50 52 L90 30 L90 72 L50 94 Z" fill="#0b1433" opacity=".35"/><path d="M50 8 L90 30 L90 72 L50 94 L10 72 L10 30 Z M50 52 L50 94 M50 52 L10 30 M50 52 L90 30" fill="none" stroke="#0b1433" stroke-width="3"/></svg>';
