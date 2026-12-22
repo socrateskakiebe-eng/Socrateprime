@@ -92,11 +92,40 @@ nav ul a:hover{color:var(--ink)}
 footer{border-top:1px solid #1e2c66;padding:24px max(5vw,16px);color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:var(--muted)}
+
+.fiche{display:grid;gap:16px}
+.fiche label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.fiche label small{font-weight:400;color:var(--muted);font-size:14px}
+.fiche input,.fiche textarea{font:inherit;font-weight:400;width:100%;min-height:50px;padding:11px 14px;border-radius:12px;border:2px solid #3a4a8f;background:var(--bg);color:var(--ink)}
+.fiche [aria-invalid]{border-color:#ff9a7a}
+.fiche .btn{border:0;font:inherit;font-weight:600;cursor:pointer;justify-content:center}
+.fiche .btn:disabled{opacity:.6;cursor:wait}
+.fiche .erreur{color:#ffb59c;margin:0;font-size:15px}
+.fiche .erreur:empty{display:none}
+.fiche .note{color:var(--muted);font-size:14px;line-height:1.5;margin:0}
+.fiche .piege{position:absolute;left:-9999px}
+#bienvenue{width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:clamp(20px,5vw,32px);border:0;border-radius:22px;background:var(--card);color:var(--ink)}
+#bienvenue::backdrop{background:rgba(11,20,51,.94)}
+#bienvenue h2{font-size:28px;margin-bottom:8px}
+#bienvenue .intro{color:var(--muted);margin:0 0 18px}
 </style>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+<dialog id="bienvenue" aria-labelledby="titre-bienvenue">
+  <h2 id="titre-bienvenue">Bienvenue !</h2>
+  <p class="intro">Dites-moi qui vous êtes, puis entrez sur le site. Aucun compte à créer.</p>
+  <form class="fiche" novalidate>
+      <label>Votre nom<input name="nom" autocomplete="name" maxlength="80" required></label>
+      <label>Votre numéro de téléphone<small>WhatsApp de préférence</small><input name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="0812345678" required></label>
+      <label>Votre e-mail (facultatif)<input name="email" type="email" autocomplete="email" maxlength="120"></label>
+      <input class="piege" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="erreur" role="alert"></p>
+      <button class="btn main">Entrer sur le site</button>
+      <p class="note">Seul Socrate voit ces informations. Elles servent à savoir qui visite le site et à vous envoyer ses formations. Votre nom reste retenu sur cet appareil.</p>
+  </form>
+</dialog>
 <header>
   <nav aria-label="Navigation principale">
     <a class="logo" href="#accueil"><img src="img/logo.jpg" alt="" width="45" height="34">Socrate Prime</a>
@@ -166,7 +195,7 @@ footer a{color:var(--muted)}
       <article class="course soon">
         <span class="meta">Bientôt · Socrate Prime</span>
         <h3>Ma leçon n° 1</h3>
-        <p>Ma première leçon pour les étudiants en architecture arrive bientôt. Laissez votre nom avec votre e-mail ou votre WhatsApp pour la recevoir dès sa sortie.</p>
+        <p>Ma première leçon pour les étudiants en architecture arrive bientôt. Laissez votre nom et votre numéro pour la recevoir dès sa sortie. Aucun compte à créer.</p>
         <a class="btn alt" href="inscription.html">Laisser mon nom</a>
       </article>
     </div>
@@ -178,7 +207,7 @@ footer a{color:var(--muted)}
       <div>
         <h2>Travaillons ensemble</h2>
         <p>Une idée, une question ou une collaboration ? Écrivez-moi, je réponds rapidement.</p>
-        <p class="hint">Pour recevoir mes propres leçons, laissez votre nom. Sans e-mail ni WhatsApp, je ne pourrai pas vous les envoyer.</p>
+        <p class="hint">Pour recevoir mes propres leçons, laissez votre nom et votre numéro. Aucun compte à créer.</p>
       </div>
       <div class="ways">
         <a class="sign" href="https://anthropic.skilljar.com/claude-101" target="_blank" rel="noopener"><small>Formation recommandée</small><span>Suivre le cours Claude 101</span></a>
@@ -233,5 +262,6 @@ footer a{color:var(--muted)}
   document.getElementById("year").textContent = new Date().getFullYear();
 }
 </script>
+<script src="visiteur.js"></script>
 </body>
 </html>
