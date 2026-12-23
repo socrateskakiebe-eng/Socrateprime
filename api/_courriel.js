@@ -1,5 +1,5 @@
 // E-mails envoyés depuis le Gmail de Socrate : alerte pour lui, réponse automatique pour le visiteur.
-// Inactif tant que GMAIL_ADRESSE et GMAIL_MOT_DE_PASSE_APPLICATION ne sont pas réglés dans Vercel.
+// Inactif tant que GMAIL_ADRESSE et GMAILCODE (mot de passe d'application Google) ne sont pas réglés dans Vercel.
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -9,11 +9,12 @@ import { put, del, list } from "@vercel/blob";
 const MAX_PAR_JOUR = 80; // protège le compte Gmail si un robot remplit le formulaire
 const MOI = "Socrate Kakiebe";
 
-export const gmailActif = () => Boolean(process.env.GMAIL_ADRESSE && process.env.GMAIL_MOT_DE_PASSE_APPLICATION);
+const code = () => (process.env.GMAILCODE || process.env.GMAIL_MOT_DE_PASSE_APPLICATION || "").replace(/\s/g, "");
+export const gmailActif = () => Boolean(process.env.GMAIL_ADRESSE && code());
 
 const transport = () => nodemailer.createTransport({
   host: "smtp.gmail.com", port: 465, secure: true, connectionTimeout: 10000, socketTimeout: 20000,
-  auth: { user: process.env.GMAIL_ADRESSE.trim(), pass: process.env.GMAIL_MOT_DE_PASSE_APPLICATION.replace(/\s/g, "") }
+  auth: { user: process.env.GMAIL_ADRESSE.trim(), pass: code() }
 });
 
 export async function alerter(i) {
