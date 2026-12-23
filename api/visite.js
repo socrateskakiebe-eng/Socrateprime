@@ -6,6 +6,20 @@ const propre = (v, max) => String(v ?? "").replace(/[\u0000-\u001f\u007f]+/g, " 
 const pourFichier = v => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9+]+/g, "-").replace(/^-+|-+$/g, "");
 const json = (status, body) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
+// Alerte e-mail à Socrate. Une panne ici ne doit jamais bloquer le visiteur : tout est déjà enregistré.
+async function prevenir(infos) {
+  const url = process.env.ALERTE_WEBHOOK_URL;
+  if (!url) return;
+  const sansMiseEnForme = v => v.replace(/[\\*`#\[\]<>|~]/g, " ");
+  const corps = Object.fromEntries(Object.entries(infos).map(([k, v]) => [k, sansMiseEnForme(v)]));
+  try {
+    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps), signal: AbortSignal.timeout(5000) });
+    if (!r.ok) console.error("Alerte e-mail refusée :", r.status);
+  } catch (e) {
+    console.error("Alerte e-mail impossible :", e?.name);
+  }
+}
+
 export async function POST(request) {
   const origin = request.headers.get("origin");
   if (!origin || !URL.canParse(origin) || new URL(origin).host !== request.headers.get("host")) return json(403, { erreur: "origine" });
@@ -36,5 +50,6 @@ export async function POST(request) {
     console.error("Enregistrement impossible :", e?.name, e?.message);
     return json(502, { erreur: "stockage" });
   }
+  if (type !== "retour") await prevenir({ type: type === "formation" ? "Inscription à la formation" : "Nouveau visiteur", nom, tel, email: email || "non donné", message: message || "aucun", date: `${jour} à ${heure.slice(0, 5)}` });
   return json(200, { ok: true });
 }
