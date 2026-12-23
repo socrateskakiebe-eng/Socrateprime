@@ -1,12 +1,14 @@
 // Enregistre un visiteur ou une inscription dans l'espace de stockage privé du projet.
 import { put } from "@vercel/blob";
+import { waitUntil } from "@vercel/functions";
+import { gmailActif, alerter, repondre } from "./_courriel.js";
 
 const DOSSIERS = { visite: "visiteurs", retour: "visiteurs", formation: "inscriptions-formation" };
 const propre = (v, max) => String(v ?? "").replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, max);
 const pourFichier = v => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9+]+/g, "-").replace(/^-+|-+$/g, "");
 const json = (status, body) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
-// Alerte e-mail à Socrate. Une panne ici ne doit jamais bloquer le visiteur : tout est déjà enregistré.
+// Alerte de secours par Airtable, tant que Gmail n'est pas relié. Une panne ici ne doit jamais bloquer le visiteur : tout est déjà enregistré.
 async function prevenir(infos) {
   const url = process.env.ALERTE_WEBHOOK_URL;
   if (!url) return;
@@ -50,6 +52,11 @@ export async function POST(request) {
     console.error("Enregistrement impossible :", e?.name, e?.message);
     return json(502, { erreur: "stockage" });
   }
-  if (type !== "retour") await prevenir({ type: type === "formation" ? "Inscription à la formation" : "Nouveau visiteur", nom, tel, email: email || "non donné", message: message || "aucun", date: `${jour} à ${heure.slice(0, 5)}` });
+  if (type !== "retour") {
+    const infos = { type: type === "formation" ? "Inscription à la formation" : "Nouveau visiteur", nom, tel, email, message, date: `${jour} à ${heure.slice(0, 5)}` };
+    // Après la réponse : le visiteur n'attend pas l'envoi des e-mails.
+    const taches = gmailActif() ? [alerter(infos), ...(email ? [repondre({ nom, email })] : [])] : [prevenir({ ...infos, email: email || "non donné", message: message || "aucun" })];
+    waitUntil(Promise.allSettled(taches).then(r => r.forEach(x => x.status === "rejected" && console.error("E-mail non envoyé :", x.reason?.code, x.reason?.message))));
+  }
   return json(200, { ok: true });
 }
