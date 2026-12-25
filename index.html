@@ -89,6 +89,24 @@ nav ul a:hover{color:var(--ink)}
 .course p{margin:0;color:var(--muted);font-size:15px}
 .course .btn{align-self:flex-start;margin-top:auto}
 @media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr)}}
+/* Formation BIM + IA mise en avant */
+nav .cta{order:3;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--sun);color:var(--bg);font-weight:600;text-decoration:none;white-space:nowrap;box-shadow:0 0 0 3px rgba(247,228,99,.18)}
+nav .cta:hover{filter:brightness(1.08)}
+@media(max-width:760px){nav{gap:10px 14px}nav .cta{order:2}nav ul{order:3;flex-basis:100%}}
+@media(max-width:520px){nav .cta .plus{display:none}}
+.promo{margin-top:24px;padding:18px 20px;border-radius:18px;background:rgba(22,36,90,.85);border:2px solid var(--sun);max-width:520px}
+.promo .etiquette{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--bg);background:var(--sun);padding:3px 10px;border-radius:999px}
+.promo strong{display:block;font:800 clamp(22px,2.4vw,28px)/1.15 "Red Hat Display",sans-serif;margin:10px 0 6px;color:var(--ink)}
+.promo p{margin:0;font-size:16px;color:var(--muted);max-width:none}
+.promo .date{color:var(--sun);font-weight:600}
+.vedette{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;background:var(--card);border-radius:22px;padding:clamp(20px,3vw,36px);border:2px solid var(--sun);margin-top:28px}
+.vedette .meta{font-size:14px;color:var(--sun);font-weight:600}
+.vedette h3{font-size:clamp(26px,3vw,34px);margin:8px 0 12px}
+.vedette p{color:var(--muted);margin:0 0 14px;max-width:60ch}
+.vedette ul{margin:0 0 20px;padding-left:20px;color:var(--ink)}
+.vedette li{margin:4px 0}
+.vedette .affiche{width:100%;max-width:360px;justify-self:center;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+@media(max-width:760px){.vedette{grid-template-columns:minmax(0,1fr)}.vedette .affiche{max-width:300px}}
 footer{border-top:1px solid #1e2c66;padding:24px max(5vw,16px);color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:var(--muted)}
@@ -131,12 +149,13 @@ footer a{color:var(--muted)}
   <nav aria-label="Navigation principale">
     <a class="logo" href="#accueil"><img src="img/logo.jpg" alt="" width="45" height="34">Socrate Prime</a>
     <ul>
+      <li><a href="#formations">Formation</a></li>
       <li><a href="#apropos">À propos</a></li>
       <li><a href="#competences">Compétences</a></li>
       <li><a href="#projets">Projets</a></li>
-      <li><a href="#formations">Formations</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+    <a class="cta" href="inscription.html">S'inscrire<span class="plus"> à la formation</span></a>
   </nav>
 </header>
 <section class="band hero" id="accueil">
@@ -144,12 +163,48 @@ footer a{color:var(--muted)}
     <div>
       <h1>Salut, moi c'est Socrate.</h1>
       <p>Étudiant en architecture à l'ISAU Kinshasa, Gombe, je dessine des bâtiments pensés pour notre climat tropical, et je partage ce que j'apprends sur ArchiCAD, Revit et SketchUp avec l'intelligence artificielle.</p>
+      <div class="promo">
+        <span class="etiquette">Inscriptions ouvertes</span>
+        <strong>Formation BIM + IA</strong>
+        <p>Archicad et Revit avec Claude Code, en présentiel à Kinshasa et en ligne.</p>
+        <p class="date">Début : mardi 12 janvier 2027 à 14 h 30</p>
+      </div>
       <div class="btns">
-        <a class="btn main" href="#projets">Voir mes projets</a>
-        <a class="btn alt" href="#contact">Me contacter</a>
+        <a class="btn main" href="inscription.html">S'inscrire à la formation</a>
+        <a class="btn alt" href="#formations">En savoir plus</a>
       </div>
     </div>
     <img class="me" src="img/logo.jpg" alt="Logo Socrate Prime" width="260" height="195">
+  </div>
+</section>
+<section class="band" id="formations">
+  <div class="wrap">
+    <h2>Ma formation BIM + IA</h2>
+    <p class="lead">Le BIM (modélisation des informations du bâtiment) est une méthode de travail autour d'une maquette 3D qui contient toutes les informations du bâtiment. Dans ma formation, je vous montre comment l'accélérer avec l'intelligence artificielle.</p>
+    <article class="vedette">
+      <div>
+        <span class="meta">Inscriptions ouvertes · Places limitées</span>
+        <h3>Formation BIM + Intelligence Artificielle</h3>
+        <p>Pour les architectes et les ingénieurs de niveau intermédiaire et avancé.</p>
+        <ul>
+          <li><b>Début :</b> mardi 12 janvier 2027 à 14 h 30</li>
+          <li><b>Logiciels :</b> Archicad ou Revit, avec Claude Code, un assistant d'intelligence artificielle</li>
+          <li><b>Où :</b> en présentiel à Kinshasa et en ligne</li>
+        </ul>
+        <a class="btn main" href="inscription.html">S'inscrire à la formation</a>
+      </div>
+      <img class="affiche" src="img/affiche-formation.jpg" alt="Affiche de la formation BIM + Intelligence Artificielle : Archicad et Revit avec Claude Code, début en janvier 2027, en présentiel et en ligne" width="640" height="1077" loading="lazy">
+    </article>
+    <h3 style="margin-top:48px;font-size:24px">Pour bien commencer</h3>
+    <div class="courses" style="margin-top:16px">
+      <article class="course">
+        <span class="meta">Cours recommandé · Anthropic Academy · gratuit · en anglais</span>
+        <h3>Claude 101</h3>
+        <p>En architecture, on perd beaucoup de temps sur des tâches à côté du dessin : chercher des références, rédiger une note de présentation, organiser ses idées avant un jury. Ce cours apprend à bien parler à l'IA et à l'utiliser au quotidien.</p>
+        <p>Pour moi, c'est la base à connaître avant d'utiliser l'IA avec nos logiciels d'architecture. Je conseille à chaque étudiant de commencer par là.</p>
+        <a class="btn main" href="https://anthropic.skilljar.com/claude-101" target="_blank" rel="noopener">Suivre le cours</a>
+      </article>
+    </div>
   </div>
 </section>
 <section class="band" id="apropos">
@@ -181,38 +236,17 @@ footer a{color:var(--muted)}
     <div class="projects" id="projects"></div>
   </div>
 </section>
-<section class="band" id="formations">
-  <div class="wrap">
-    <h2>Formations</h2>
-    <p class="lead">Les cours que je recommande, puis bientôt mes propres leçons sur ArchiCAD, Revit et SketchUp avec l'intelligence artificielle.</p>
-    <div class="courses">
-      <article class="course">
-        <span class="meta">Cours recommandé · Anthropic Academy · gratuit · en anglais</span>
-        <h3>Claude 101</h3>
-        <p>En architecture, on perd beaucoup de temps sur des tâches à côté du dessin : chercher des références, rédiger une note de présentation, organiser ses idées avant un jury. Ce cours apprend à bien parler à l'IA et à l'utiliser au quotidien.</p>
-        <p>Pour moi, c'est la base à connaître avant d'utiliser l'IA avec nos logiciels d'architecture. Je conseille à chaque étudiant de commencer par là.</p>
-        <a class="btn main" href="https://anthropic.skilljar.com/claude-101" target="_blank" rel="noopener">Suivre le cours</a>
-      </article>
-      <article class="course soon">
-        <span class="meta">Bientôt · Socrate Prime</span>
-        <h3>Ma leçon n° 1</h3>
-        <p>Ma première leçon pour les étudiants en architecture arrive bientôt. Laissez votre nom et votre numéro pour la recevoir dès sa sortie. Aucun compte à créer.</p>
-        <a class="btn alt" href="inscription.html">Laisser mon nom</a>
-      </article>
-    </div>
-  </div>
-</section>
 <section class="band" id="contact">
   <div class="wrap">
     <div class="contact">
       <div>
         <h2>Travaillons ensemble</h2>
         <p>Une idée, une question ou une collaboration ? Écrivez-moi, je réponds rapidement.</p>
-        <p class="hint">Pour recevoir mes propres leçons, laissez votre nom et votre numéro. Aucun compte à créer.</p>
+        <p class="hint">Pour vous inscrire à ma formation BIM + IA, laissez votre nom et votre numéro. Aucun compte à créer.</p>
       </div>
       <div class="ways">
-        <a class="sign" href="https://anthropic.skilljar.com/claude-101" target="_blank" rel="noopener"><small>Formation recommandée</small><span>Suivre le cours Claude 101</span></a>
-        <a href="inscription.html"><small>Recevoir mes propres leçons</small><span>Laisser mon nom</span></a>
+        <a class="sign" href="inscription.html"><small>Formation BIM + IA · début le 12 janvier</small><span>S'inscrire à la formation</span></a>
+        <a href="https://anthropic.skilljar.com/claude-101" target="_blank" rel="noopener"><small>Cours recommandé</small><span>Suivre le cours Claude 101</span></a>
         <a href="mailto:socrateskakiebe@gmail.com"><small>E-mail</small><span>socrateskakiebe@gmail.com</span></a>
       </div>
     </div>

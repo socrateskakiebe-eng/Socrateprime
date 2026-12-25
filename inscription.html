@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recevoir mes formations · Socrate Prime</title>
+<title>S'inscrire à la formation BIM + IA · Socrate Prime</title>
 <meta name="claude:search" content="Portfolio personnel d'un étudiant en architecture : accueil avec son logo, présentation, compétences, projets de reproductions 3D avec rendus et plans, et contact. Fond bleu nuit, accents jaune et turquoise. Un CV en ligne d'une seule page.">
 <meta name="description" content="Socrate Kakiebe, étudiant en architecture : architecture tropicale, conception bioclimatique, modélisation 3D et logiciels d'architecture avec l'intelligence artificielle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -114,6 +114,9 @@ footer a{color:var(--muted)}
 .signup{max-width:560px;margin:0 auto}
 .signup p{color:var(--muted)}
 .back{display:inline-block;margin-top:20px}
+.resume{background:var(--card);border-left:6px solid var(--sun);border-radius:14px;padding:14px 18px;margin:0 0 22px}
+.resume p{margin:2px 0;color:var(--ink)}
+.resume b{color:var(--sun)}
 </style>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -124,15 +127,20 @@ footer a{color:var(--muted)}
     <a class="logo" href="/"><img src="img/logo.jpg" alt="" width="45" height="34">Socrate Prime</a>
     <ul>
       <li><a href="/#projets">Projets</a></li>
-      <li><a href="/#formations">Formations</a></li>
+      <li><a href="/#formations">Formation</a></li>
       <li><a href="/#contact">Contact</a></li>
     </ul>
   </nav>
 </header>
 <section class="band">
   <div class="signup">
-    <h1>Recevoir mes formations</h1>
-    <p>Laissez votre nom et votre numéro : je vous enverrai ma première leçon dès sa sortie. Aucun compte à créer.</p>
+    <h1>S'inscrire à la formation BIM + IA</h1>
+    <div class="resume">
+      <p><b>Début :</b> mardi 12 janvier 2027 à 14 h 30</p>
+      <p><b>Logiciels :</b> Archicad ou Revit, avec Claude Code (assistant d'intelligence artificielle)</p>
+      <p><b>Où :</b> en présentiel à Kinshasa et en ligne · places limitées</p>
+    </div>
+    <p>Laissez votre nom et votre numéro : je vous recontacte avec les détails pratiques. Aucun compte à créer.</p>
     <form class="fiche" id="form-inscription" novalidate>
       <label>Votre nom<input name="nom" autocomplete="name" maxlength="80" required></label>
       <label>Votre numéro de téléphone<small>WhatsApp de préférence</small><input name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="0812345678" required></label>
@@ -140,12 +148,12 @@ footer a{color:var(--muted)}
       <label>Un message pour moi ? (facultatif)<textarea name="message" rows="3" maxlength="1000"></textarea></label>
       <input class="piege" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="erreur" role="alert"></p>
-      <button class="btn main">Envoyer</button>
+      <button class="btn main">M'inscrire à la formation</button>
       <p class="note">Seul Socrate voit ces informations. Elles servent à savoir qui visite le site et à vous envoyer ses formations. Votre nom reste retenu sur cet appareil.</p>
     </form>
     <div id="merci" tabindex="-1" hidden>
-      <h2>Merci, c'est noté !</h2>
-      <p>Je vous écrirai dès que ma première leçon sera prête.</p>
+      <h2>Merci, votre inscription est notée !</h2>
+      <p>Je vous recontacte avec les détails pratiques de la formation.</p>
     </div>
     <a class="back" href="/">← Retour au site</a>
   </div>
