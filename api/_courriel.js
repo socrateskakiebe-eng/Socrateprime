@@ -32,17 +32,21 @@ export function messageVisiteur({ nom, email }) {
   const salut = /^[\p{L}\p{M}][\p{L}\p{M} '’-]{1,39}$/u.test(nom) ? `Bonjour ${nom},` : "Bonjour,";
   return {
     from: { name: MOI, address: process.env.GMAIL_ADRESSE.trim() }, to: { name: "", address: email },
-    subject: "Merci pour votre visite : formation BIM + IA en janvier 2027",
+    subject: "Merci pour votre visite : formation BIM + IA, début le mardi 12 janvier 2027",
     headers: { "Auto-Submitted": "auto-generated" },
     text: `${salut}
 
 Merci d'avoir visité mon site, Socrate Prime, et d'y avoir laissé votre nom. Votre intérêt me fait vraiment plaisir.
 
-Je vous annonce ma prochaine formation : « BIM + Intelligence Artificielle », qui commence en janvier 2027 à Kinshasa, en présentiel et en ligne. Le BIM est une méthode de travail autour d'une maquette 3D qui contient toutes les informations du bâtiment. Nous verrons comment utiliser Archicad et Revit avec Claude Code, un assistant d'intelligence artificielle.
+Je vous annonce ma formation « BIM + Intelligence Artificielle », qui commence le mardi 12 janvier 2027 à 14 h 30 (heure de Kinshasa), en présentiel à Kinshasa et en ligne. Le BIM est une méthode de travail autour d'une maquette 3D qui contient toutes les informations du bâtiment. Elle s'adresse aux architectes et aux ingénieurs de niveau intermédiaire et avancé. Vous trouverez l'affiche en pièce jointe.
 
-Elle s'adresse aux architectes et aux ingénieurs de niveau intermédiaire et avancé. Vous trouverez l'affiche en pièce jointe.
+Chaque séance dure 3 h. Vous choisissez votre logiciel, ArchiCAD ou Revit, et votre formule :
+• Avec intelligence artificielle (Claude Code) : 50 $ US par logiciel, 10 séances, soit 30 h
+• Sans intelligence artificielle : 30 $ US par logiciel, 10 séances, soit 30 h, avec les outils intégrés du logiciel
 
-Si elle vous intéresse, répondez simplement à cet e-mail. Je vous enverrai les détails pratiques dès qu'ils seront fixés.
+Si vous maîtrisez déjà les logiciels et souhaitez seulement y intégrer l'intelligence artificielle, la formation revient à 25 $ US par intégration.
+
+Pour réserver votre place, répondez à cet e-mail en indiquant votre logiciel, votre formule et votre numéro WhatsApp.
 
 Bien à vous,
 ${MOI}
