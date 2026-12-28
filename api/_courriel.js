@@ -49,7 +49,7 @@ Si vous maîtrisez déjà les logiciels et souhaitez seulement y intégrer l'int
 Pour réserver votre place, répondez à cet e-mail en indiquant votre logiciel, votre formule et votre numéro WhatsApp.
 
 Bien à vous,
-${MOI}
+Quartier numérique
 https://socrateprime.vercel.app
 
 Vous recevez cet e-mail parce que cette adresse a été laissée sur mon site. Si ce n'était pas vous, ignorez-le : vous n'en recevrez pas d'autre automatiquement.`
